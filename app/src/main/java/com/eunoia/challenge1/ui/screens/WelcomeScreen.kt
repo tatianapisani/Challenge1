@@ -87,28 +87,7 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Botón de "Login"
-            Button(
-                onClick = { /* TODO: me falta hacer la acción del botón Login */ },
-                modifier = Modifier
-                    .width(160.dp)   // ancho fijo
-                    .height(60.dp),
 
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colorResource(R.color.blueText),
-                    contentColor = colorResource(id = R.color.white)
-
-                ),
-                contentPadding = PaddingValues(20.dp,15.dp),
-                shape = RoundedCornerShape(10.dp)
-
-            )
-
-
-            {
-                Text("Login",fontWeight= FontWeight.SemiBold)
-
-
-            }
             Spacer(modifier = Modifier.width(16.dp))
 
             // Botón de "Register"
