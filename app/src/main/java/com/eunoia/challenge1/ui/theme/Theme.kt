@@ -1,6 +1,5 @@
 package com.eunoia.challenge1.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -28,7 +27,7 @@ private val LightColorScheme = lightColorScheme(
 fun Challenge1Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
 
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

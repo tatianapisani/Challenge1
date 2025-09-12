@@ -1,48 +1,48 @@
 package com.eunoia.challenge1.ui.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eunoia.challenge1.R
-import com.eunoia.challenge1.ui.theme.Challenge1Theme
+import com.eunoia.challenge1.ui.components.AuthTextField
+import com.eunoia.challenge1.ui.components.PrimaryButton
+import com.eunoia.challenge1.ui.components.SocialIcon
+
 @Composable
-fun RegisterScreen(modifier: Modifier = Modifier) {
+fun RegisterScreen(
+    modifier: Modifier = Modifier,
+    onSignUp: () -> Unit = {},
+    onGoLogin: () -> Unit = {}
+) {
     var email by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var pass2 by remember { mutableStateOf("") }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.weight(0.3f))
 
         Text(
-            text = "Create Account",
+            text = stringResource(R.string.register_title),
             fontWeight = FontWeight.Bold,
             fontSize = 30.sp,
-            color = colorResource(id = R.color.blueText)
+            color = colorResource(R.color.blueText)
         )
 
         Spacer(Modifier.height(8.dp))
 
         Text(
-            text = "Create an account so you can explore all the existing jobs",
+            text = stringResource(R.string.register_subtitle),
             fontSize = 14.sp,
             lineHeight = 14.sp,
             textAlign = TextAlign.Center
@@ -50,81 +50,53 @@ fun RegisterScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(32.dp))
 
-        OutlinedTextField(
+        AuthTextField(
             value = email,
             onValueChange = { email = it },
-            placeholder = { Text("Email", color = colorResource(id = R.color.greySubt)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = colorResource(id = R.color.fondo),
-                unfocusedContainerColor = colorResource(id = R.color.fondo)
-            )
+            placeholderRes = R.string.login_email_placeholder,
+            modifier = Modifier.fillMaxWidth()
         )
 
         Spacer(Modifier.height(16.dp))
 
-        OutlinedTextField(
+        AuthTextField(
             value = pass,
             onValueChange = { pass = it },
-            placeholder = { Text("Password", color = colorResource(id = R.color.greySubt)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = colorResource(id = R.color.fondo),
-                unfocusedContainerColor = colorResource(id = R.color.fondo)
-            )
+            placeholderRes = R.string.login_password_placeholder,
+            modifier = Modifier.fillMaxWidth()
         )
 
         Spacer(Modifier.height(16.dp))
 
-        OutlinedTextField(
+        AuthTextField(
             value = pass2,
             onValueChange = { pass2 = it },
-            placeholder = { Text("Confirm Password", color = colorResource(id = R.color.greySubt)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = colorResource(id = R.color.fondo),
-                unfocusedContainerColor = colorResource(id = R.color.fondo)
-            )
+            placeholderRes = R.string.register_confirm_password,
+            modifier = Modifier.fillMaxWidth()
         )
 
         Spacer(Modifier.height(24.dp))
 
-        Button(
-            onClick = { /* TODO: sign up */ },
+        PrimaryButton(
+            text = stringResource(R.string.register_sign_up_button),
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = colorResource(id = R.color.blueText)
-            ),
-            shape = RoundedCornerShape(10.dp)
-        ) {
-            Text(
-                text = "Sign up",
-                color = colorResource(id = R.color.white),
-                fontWeight = FontWeight.Bold
-            )
-        }
+            onClick = onSignUp
+        )
 
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = "Already have an account",
-            color = colorResource(id = R.color.greySubt),
+            text = stringResource(R.string.register_have_account),
+            color = colorResource(R.color.greySubt),
             fontWeight = FontWeight.SemiBold,
-            fontSize = 14.sp,
-            modifier = Modifier.clickable { /* TODO: ir a Login */ }
+            fontSize = 14.sp
         )
 
         Spacer(Modifier.height(24.dp))
 
         Text(
-            text = "Or continue with",
-            color = colorResource(id = R.color.blueText),
+            text = stringResource(R.string.login_continue_with),
+            color = colorResource(R.color.blueText),
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp
         )
@@ -143,10 +115,4 @@ fun RegisterScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.weight(0.5f))
     }
-}
-
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun RegisterScreenPreview() {
-    Challenge1Theme { RegisterScreen() }
 }
