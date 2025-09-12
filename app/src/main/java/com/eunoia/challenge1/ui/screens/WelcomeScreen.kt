@@ -47,6 +47,7 @@ fun WelcomeScreen(
             lineHeight = 42.sp,
             textAlign = TextAlign.Center,
             color = colorResource(R.color.blueText),
+
             modifier = Modifier.fillMaxWidth()
         )
 
